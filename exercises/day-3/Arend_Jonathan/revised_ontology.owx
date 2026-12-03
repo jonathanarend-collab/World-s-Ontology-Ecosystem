@@ -1,0 +1,1411 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="https://example.org/ontology/doctor-checkin"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="https://example.org/ontology/doctor-checkin">
+    <Prefix name="" IRI="https://example.org/ontology/doctor-checkin#"/>
+    <Prefix name="dct" IRI="http://purl.org/dc/terms/"/>
+    <Prefix name="obo" IRI="http://purl.obolibrary.org/obo/"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Prefix name="skos" IRI="http://www.w3.org/2004/02/skos/core#"/>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <IRI>https://github.com/BFO-ontology/BFO-2020</IRI>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <Literal>Seppälä, Ruttenberg and Smith. Guidelines for writing definitions in ontologies. Ciência da Informação 46(1), 73–88, 2017.</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <Literal xml:lang="en">Standalone OWL 2 model using a selected BFO 2020 hierarchy and relations with original IRIs and locally paraphrased annotations. This is not the full BFO import. Domain vocabulary is local, not a claim of CCO equivalence. The ABox is a fictional single-office snapshot at 2026-12-01T09:00:00-05:00. Scheduled means confirmed and still valid in that snapshot, including a booking for which administrative check-in is complete. It does not mean the consultation has occurred. Time-dependent facts must be updated for later snapshots. The example.org namespace is a replaceable project namespace.</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <Literal xml:lang="en">Doctor appointment check-in ontology</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="owl:versionInfo"/>
+        <Literal>1.0</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <Literal xml:lang="en">An ontology of people, clinical appointment information and appointment check-in processes in a medical office.</Literal>
+    </Annotation>
+    <Declaration>
+        <Class abbreviatedIRI="obo:BFO_0000001"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="obo:BFO_0000002"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="obo:BFO_0000003"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="obo:BFO_0000004"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="obo:BFO_0000015"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="obo:BFO_0000017"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="obo:BFO_0000020"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="obo:BFO_0000023"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="obo:BFO_0000029"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="obo:BFO_0000030"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="obo:BFO_0000031"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="obo:BFO_0000040"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="obo:BFO_0000141"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AppointmentCheckInProcess"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AppointmentInformation"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#InformationContentEntity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#MedicalOffice"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PatientRole"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Person"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PhysicianRole"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ReceptionistRole"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#appointment_reservation"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#material_information_bearer"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000056"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000057"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000066"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000196"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000197"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#checksInFor"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#generically_depends_on"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasAppointment"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasCheckingInPatient"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasCompletedCheckIn"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasReceivingReceptionist"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasScheduledOffice"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasScheduledPhysician"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isAppointmentFor"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#isPresentAt"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#is_carrier_of"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#possesses"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#takesPlaceAt"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#appointmentIdentifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#appointmentStatus"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#checkInCompletionTime"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#locaiton"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#patient_name"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#personName"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#scheduledStart"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#scheduled_physician"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#AliceMorgan"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#AppointmentA001"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#CheckInA001"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#DrPriyaShah"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#OakMedicalOffice"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#RileyChen"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#RileyReceptionistRole"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ShahPhysicianRole"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#appointment_reservation_01"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+    </Declaration>
+    <SubClassOf>
+        <Class abbreviatedIRI="obo:BFO_0000002"/>
+        <Class abbreviatedIRI="obo:BFO_0000001"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="obo:BFO_0000003"/>
+        <Class abbreviatedIRI="obo:BFO_0000001"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="obo:BFO_0000004"/>
+        <Class abbreviatedIRI="obo:BFO_0000002"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="obo:BFO_0000015"/>
+        <Class abbreviatedIRI="obo:BFO_0000003"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="obo:BFO_0000017"/>
+        <Class abbreviatedIRI="obo:BFO_0000020"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="obo:BFO_0000020"/>
+        <Class abbreviatedIRI="obo:BFO_0000002"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="obo:BFO_0000023"/>
+        <Class abbreviatedIRI="obo:BFO_0000017"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="obo:BFO_0000029"/>
+        <Class abbreviatedIRI="obo:BFO_0000141"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="obo:BFO_0000030"/>
+        <Class abbreviatedIRI="obo:BFO_0000040"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="obo:BFO_0000031"/>
+        <Class abbreviatedIRI="obo:BFO_0000002"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="obo:BFO_0000040"/>
+        <Class abbreviatedIRI="obo:BFO_0000004"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="obo:BFO_0000141"/>
+        <Class abbreviatedIRI="obo:BFO_0000004"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AppointmentCheckInProcess"/>
+        <Class abbreviatedIRI="obo:BFO_0000015"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AppointmentCheckInProcess"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#takesPlaceAt"/>
+            <Class IRI="#MedicalOffice"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AppointmentInformation"/>
+        <Class IRI="#InformationContentEntity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AppointmentInformation"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#hasScheduledOffice"/>
+            <Class IRI="#MedicalOffice"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AppointmentInformation"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty IRI="#isAppointmentFor"/>
+            <Class IRI="#Person"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AppointmentInformation"/>
+        <DataSomeValuesFrom>
+            <DataProperty IRI="#appointmentStatus"/>
+            <Datatype abbreviatedIRI="xsd:string"/>
+        </DataSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AppointmentInformation"/>
+        <DataSomeValuesFrom>
+            <DataProperty IRI="#scheduledStart"/>
+            <Datatype abbreviatedIRI="xsd:dateTime"/>
+        </DataSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#InformationContentEntity"/>
+        <Class abbreviatedIRI="obo:BFO_0000031"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#MedicalOffice"/>
+        <Class abbreviatedIRI="obo:BFO_0000029"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PatientRole"/>
+        <Class abbreviatedIRI="obo:BFO_0000023"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PatientRole"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty abbreviatedIRI="obo:BFO_0000197"/>
+            <Class IRI="#Person"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Person"/>
+        <Class abbreviatedIRI="obo:BFO_0000030"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PhysicianRole"/>
+        <Class abbreviatedIRI="obo:BFO_0000023"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PhysicianRole"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty abbreviatedIRI="obo:BFO_0000197"/>
+            <Class IRI="#Person"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ReceptionistRole"/>
+        <Class abbreviatedIRI="obo:BFO_0000023"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ReceptionistRole"/>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty abbreviatedIRI="obo:BFO_0000197"/>
+            <Class IRI="#Person"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#appointment_reservation"/>
+        <Class IRI="#material_information_bearer"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#material_information_bearer"/>
+        <Class abbreviatedIRI="obo:BFO_0000040"/>
+    </SubClassOf>
+    <SubClassOf>
+        <ObjectIntersectionOf>
+            <Class IRI="#Person"/>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#isPresentAt"/>
+                <Class abbreviatedIRI="obo:BFO_0000029"/>
+            </ObjectSomeValuesFrom>
+            <ObjectSomeValuesFrom>
+                <ObjectProperty IRI="#possesses"/>
+                <Class IRI="#appointment_reservation"/>
+            </ObjectSomeValuesFrom>
+        </ObjectIntersectionOf>
+        <ObjectSomeValuesFrom>
+            <ObjectProperty abbreviatedIRI="obo:BFO_0000196"/>
+            <Class IRI="#PatientRole"/>
+        </ObjectSomeValuesFrom>
+    </SubClassOf>
+    <DisjointClasses>
+        <Class abbreviatedIRI="obo:BFO_0000002"/>
+        <Class abbreviatedIRI="obo:BFO_0000003"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class abbreviatedIRI="obo:BFO_0000004"/>
+        <Class abbreviatedIRI="obo:BFO_0000020"/>
+        <Class abbreviatedIRI="obo:BFO_0000031"/>
+    </DisjointClasses>
+    <DisjointClasses>
+        <Class abbreviatedIRI="obo:BFO_0000040"/>
+        <Class abbreviatedIRI="obo:BFO_0000141"/>
+    </DisjointClasses>
+    <ClassAssertion>
+        <Class IRI="#Person"/>
+        <NamedIndividual IRI="#AliceMorgan"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#AppointmentInformation"/>
+        <NamedIndividual IRI="#AppointmentA001"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#AppointmentCheckInProcess"/>
+        <NamedIndividual IRI="#CheckInA001"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Person"/>
+        <NamedIndividual IRI="#DrPriyaShah"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#MedicalOffice"/>
+        <NamedIndividual IRI="#OakMedicalOffice"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#Person"/>
+        <NamedIndividual IRI="#RileyChen"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ReceptionistRole"/>
+        <NamedIndividual IRI="#RileyReceptionistRole"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#PhysicianRole"/>
+        <NamedIndividual IRI="#ShahPhysicianRole"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#appointment_reservation"/>
+        <NamedIndividual IRI="#appointment_reservation_01"/>
+    </ClassAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#isPresentAt"/>
+        <NamedIndividual IRI="#AliceMorgan"/>
+        <NamedIndividual IRI="#OakMedicalOffice"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#possesses"/>
+        <NamedIndividual IRI="#AliceMorgan"/>
+        <NamedIndividual IRI="#appointment_reservation_01"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#generically_depends_on"/>
+        <NamedIndividual IRI="#AppointmentA001"/>
+        <NamedIndividual IRI="#appointment_reservation_01"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#checksInFor"/>
+        <NamedIndividual IRI="#CheckInA001"/>
+        <NamedIndividual IRI="#AppointmentA001"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasReceivingReceptionist"/>
+        <NamedIndividual IRI="#CheckInA001"/>
+        <NamedIndividual IRI="#RileyChen"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#takesPlaceAt"/>
+        <NamedIndividual IRI="#CheckInA001"/>
+        <NamedIndividual IRI="#OakMedicalOffice"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000196"/>
+        <NamedIndividual IRI="#DrPriyaShah"/>
+        <NamedIndividual IRI="#ShahPhysicianRole"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#isPresentAt"/>
+        <NamedIndividual IRI="#DrPriyaShah"/>
+        <NamedIndividual IRI="#OakMedicalOffice"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000056"/>
+        <NamedIndividual IRI="#RileyChen"/>
+        <NamedIndividual IRI="#CheckInA001"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000196"/>
+        <NamedIndividual IRI="#RileyChen"/>
+        <NamedIndividual IRI="#RileyReceptionistRole"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#isPresentAt"/>
+        <NamedIndividual IRI="#RileyChen"/>
+        <NamedIndividual IRI="#OakMedicalOffice"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#is_carrier_of"/>
+        <NamedIndividual IRI="#appointment_reservation_01"/>
+        <NamedIndividual IRI="#AppointmentA001"/>
+    </ObjectPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#personName"/>
+        <NamedIndividual IRI="#AliceMorgan"/>
+        <Literal>Alice Morgan</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#appointmentIdentifier"/>
+        <NamedIndividual IRI="#AppointmentA001"/>
+        <Literal>A001</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#appointmentStatus"/>
+        <NamedIndividual IRI="#AppointmentA001"/>
+        <Literal>scheduled</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#locaiton"/>
+        <NamedIndividual IRI="#AppointmentA001"/>
+        <Literal>Oak Medical Office</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#patient_name"/>
+        <NamedIndividual IRI="#AppointmentA001"/>
+        <Literal>Alice Morgan</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scheduledStart"/>
+        <NamedIndividual IRI="#AppointmentA001"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-01T09:00:00-05:00</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scheduled_physician"/>
+        <NamedIndividual IRI="#AppointmentA001"/>
+        <Literal>Dr. Priya Shah</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#checkInCompletionTime"/>
+        <NamedIndividual IRI="#CheckInA001"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#dateTime">2026-12-01T08:50:00-05:00</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#personName"/>
+        <NamedIndividual IRI="#DrPriyaShah"/>
+        <Literal>Priya Shah</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#personName"/>
+        <NamedIndividual IRI="#RileyChen"/>
+        <Literal>Riley Chen</Literal>
+    </DataPropertyAssertion>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasCheckingInPatient"/>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000057"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasReceivingReceptionist"/>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000057"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#takesPlaceAt"/>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000066"/>
+    </SubObjectPropertyOf>
+    <InverseObjectProperties>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000056"/>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000057"/>
+    </InverseObjectProperties>
+    <InverseObjectProperties>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000196"/>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000197"/>
+    </InverseObjectProperties>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#checksInFor"/>
+        <ObjectProperty IRI="#hasCompletedCheckIn"/>
+    </InverseObjectProperties>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#hasAppointment"/>
+        <ObjectProperty IRI="#isAppointmentFor"/>
+    </InverseObjectProperties>
+    <FunctionalObjectProperty>
+        <ObjectProperty IRI="#checksInFor"/>
+    </FunctionalObjectProperty>
+    <FunctionalObjectProperty>
+        <ObjectProperty IRI="#hasScheduledOffice"/>
+    </FunctionalObjectProperty>
+    <FunctionalObjectProperty>
+        <ObjectProperty IRI="#hasScheduledPhysician"/>
+    </FunctionalObjectProperty>
+    <FunctionalObjectProperty>
+        <ObjectProperty IRI="#isAppointmentFor"/>
+    </FunctionalObjectProperty>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000057"/>
+        <Class abbreviatedIRI="obo:BFO_0000015"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000196"/>
+        <Class abbreviatedIRI="obo:BFO_0000004"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#checksInFor"/>
+        <Class IRI="#AppointmentCheckInProcess"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#generically_depends_on"/>
+        <Class IRI="#AppointmentInformation"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasAppointment"/>
+        <Class IRI="#Person"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasCheckingInPatient"/>
+        <Class IRI="#AppointmentCheckInProcess"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasReceivingReceptionist"/>
+        <Class IRI="#AppointmentCheckInProcess"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasScheduledOffice"/>
+        <Class IRI="#AppointmentInformation"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasScheduledPhysician"/>
+        <Class IRI="#AppointmentInformation"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#isAppointmentFor"/>
+        <Class IRI="#AppointmentInformation"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#isPresentAt"/>
+        <Class IRI="#Person"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#is_carrier_of"/>
+        <Class IRI="#appointment_reservation"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#takesPlaceAt"/>
+        <Class IRI="#AppointmentCheckInProcess"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000057"/>
+        <Class abbreviatedIRI="obo:BFO_0000002"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="obo:BFO_0000196"/>
+        <Class abbreviatedIRI="obo:BFO_0000020"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#generically_depends_on"/>
+        <Class IRI="#appointment_reservation"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasAppointment"/>
+        <Class IRI="#AppointmentInformation"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasCompletedCheckIn"/>
+        <Class IRI="#AppointmentCheckInProcess"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasScheduledOffice"/>
+        <Class IRI="#MedicalOffice"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#isAppointmentFor"/>
+        <Class IRI="#Person"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#isPresentAt"/>
+        <Class IRI="#MedicalOffice"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#is_carrier_of"/>
+        <Class IRI="#AppointmentInformation"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#takesPlaceAt"/>
+        <Class IRI="#MedicalOffice"/>
+    </ObjectPropertyRange>
+    <SubObjectPropertyOf>
+        <ObjectPropertyChain>
+            <ObjectProperty IRI="#checksInFor"/>
+            <ObjectProperty IRI="#isAppointmentFor"/>
+        </ObjectPropertyChain>
+        <ObjectProperty IRI="#hasCheckingInPatient"/>
+    </SubObjectPropertyOf>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#appointmentIdentifier"/>
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#appointmentStatus"/>
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#checkInCompletionTime"/>
+    </FunctionalDataProperty>
+    <FunctionalDataProperty>
+        <DataProperty IRI="#scheduledStart"/>
+    </FunctionalDataProperty>
+    <DataPropertyDomain>
+        <DataProperty IRI="#appointmentIdentifier"/>
+        <Class IRI="#AppointmentInformation"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#appointmentStatus"/>
+        <Class IRI="#AppointmentInformation"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#checkInCompletionTime"/>
+        <Class IRI="#AppointmentCheckInProcess"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#personName"/>
+        <Class IRI="#Person"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#scheduledStart"/>
+        <Class IRI="#AppointmentInformation"/>
+    </DataPropertyDomain>
+    <DataPropertyRange>
+        <DataProperty IRI="#appointmentIdentifier"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#appointmentStatus"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#checkInCompletionTime"/>
+        <Datatype abbreviatedIRI="xsd:dateTime"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#personName"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#scheduledStart"/>
+        <Datatype abbreviatedIRI="xsd:dateTime"/>
+    </DataPropertyRange>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000001</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000001</AbbreviatedIRI>
+        <Literal xml:lang="en">entity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000001</AbbreviatedIRI>
+        <Literal xml:lang="en">Something that exists, existed or will exist.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <AbbreviatedIRI>obo:BFO_0000001</AbbreviatedIRI>
+        <Literal xml:lang="en">Primitive upper-level term, provided with an elucidation rather than a genus-differentia definition.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000002</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000002</AbbreviatedIRI>
+        <Literal xml:lang="en">continuant</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000002</AbbreviatedIRI>
+        <Literal xml:lang="en">An entity that persists through time while retaining its identity and has no temporal parts.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000003</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000003</AbbreviatedIRI>
+        <Literal xml:lang="en">occurrent</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000003</AbbreviatedIRI>
+        <Literal xml:lang="en">An entity that unfolds in time or constitutes a temporal or spatiotemporal region or a boundary of an unfolding entity.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000004</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000004</AbbreviatedIRI>
+        <Literal xml:lang="en">independent continuant</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000004</AbbreviatedIRI>
+        <Literal xml:lang="en">A continuant that does not specifically depend on another entity for its existence.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000015</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000015</AbbreviatedIRI>
+        <Literal xml:lang="en">process</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000015</AbbreviatedIRI>
+        <Literal xml:lang="en">An occurrent that has a proper temporal part and has a material entity as a participant at some time.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000017</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000017</AbbreviatedIRI>
+        <Literal xml:lang="en">realizable entity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000017</AbbreviatedIRI>
+        <Literal xml:lang="en">A specifically dependent continuant that inheres in an independent continuant other than a spatial region and whose type is realized in processes of a corresponding type.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000020</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000020</AbbreviatedIRI>
+        <Literal xml:lang="en">specifically dependent continuant</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000020</AbbreviatedIRI>
+        <Literal xml:lang="en">A continuant whose existence requires a particular independent continuant other than a spatial region.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000023</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000023</AbbreviatedIRI>
+        <Literal xml:lang="en">role</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000023</AbbreviatedIRI>
+        <Literal xml:lang="en">A realizable entity whose realization depends on circumstances external to the physical constitution of its bearer and whose loss need not physically change that bearer.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000029</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000029</AbbreviatedIRI>
+        <Literal xml:lang="en">site</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000029</AbbreviatedIRI>
+        <Literal xml:lang="en">An immaterial entity of three dimensions whose boundaries or location are determined relative to material entities.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000030</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000030</AbbreviatedIRI>
+        <Literal xml:lang="en">object</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000030</AbbreviatedIRI>
+        <Literal xml:lang="en">A material entity that exhibits causal unity and is maximal with respect to that unity.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000031</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000031</AbbreviatedIRI>
+        <Literal xml:lang="en">generically dependent continuant</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000031</AbbreviatedIRI>
+        <Literal xml:lang="en">A continuant whose existence depends on at least one bearer of a reproducible pattern or content rather than on one particular bearer.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000040</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000040</AbbreviatedIRI>
+        <Literal xml:lang="en">material entity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000040</AbbreviatedIRI>
+        <Literal xml:lang="en">An independent continuant that has some portion of matter as a continuant part at some time.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000056</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000056</AbbreviatedIRI>
+        <Literal xml:lang="en">participates in</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000056</AbbreviatedIRI>
+        <Literal xml:lang="en">A relation from a continuant other than a spatial region to a process in which it takes part at some time.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000057</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000057</AbbreviatedIRI>
+        <Literal xml:lang="en">has participant</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000057</AbbreviatedIRI>
+        <Literal xml:lang="en">A relation from a process to a continuant other than a spatial region that takes part in the process at some time.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000066</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000066</AbbreviatedIRI>
+        <Literal xml:lang="en">occurs in</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000066</AbbreviatedIRI>
+        <Literal xml:lang="en">A relation from a process or process boundary to a material entity or site that spatially contains it throughout its duration.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000141</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000141</AbbreviatedIRI>
+        <Literal xml:lang="en">immaterial entity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000141</AbbreviatedIRI>
+        <Literal xml:lang="en">An independent continuant that has no material entity as a continuant part.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000196</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000196</AbbreviatedIRI>
+        <Literal xml:lang="en">bearer of</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000196</AbbreviatedIRI>
+        <Literal xml:lang="en">A relation from an independent continuant other than a spatial region to a specifically dependent continuant that inheres in it.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="dct:source"/>
+        <AbbreviatedIRI>obo:BFO_0000197</AbbreviatedIRI>
+        <IRI>http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>obo:BFO_0000197</AbbreviatedIRI>
+        <Literal xml:lang="en">inheres in</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>obo:BFO_0000197</AbbreviatedIRI>
+        <Literal xml:lang="en">A relation from a specifically dependent continuant to an independent continuant other than a spatial region on which it specifically depends.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>dct:source</AbbreviatedIRI>
+        <Literal xml:lang="en">source</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>dct:source</AbbreviatedIRI>
+        <Literal xml:lang="en">An annotation that identifies a resource from which content is derived.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>skos:definition</AbbreviatedIRI>
+        <Literal xml:lang="en">definition</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>skos:definition</AbbreviatedIRI>
+        <Literal xml:lang="en">An annotation that states the intended meaning of the entity denoted by a vocabulary term.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>skos:scopeNote</AbbreviatedIRI>
+        <Literal xml:lang="en">scope note</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <AbbreviatedIRI>skos:scopeNote</AbbreviatedIRI>
+        <Literal xml:lang="en">An annotation that specifies the intended scope of use of a vocabulary term.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#AliceMorgan</IRI>
+        <Literal xml:lang="en">Alice Morgan</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#AliceMorgan</IRI>
+        <Literal xml:lang="en">The person designated as the recipient of appointment A001 in the example scheduling snapshot.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#AppointmentA001</IRI>
+        <Literal xml:lang="en">Appointment A001</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#AppointmentA001</IRI>
+        <Literal xml:lang="en">The appointment information specifying the confirmed consultation of Alice Morgan with Priya Shah at Oak Medical Office at 9 AM on 1 December 2026.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#AppointmentCheckInProcess</IRI>
+        <Literal xml:lang="en">appointment check-in process</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#AppointmentCheckInProcess</IRI>
+        <Literal xml:lang="en">A process that occurs at a medical office and successfully registers the arrival of the intended patient for a scheduled medical consultation.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#AppointmentInformation</IRI>
+        <Literal xml:lang="en">appointment information</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#AppointmentInformation</IRI>
+        <Literal xml:lang="en">An information content entity that specifies an arrangement for a person to receive a medical consultation from a physician at a designated medical office and time.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#CheckInA001</IRI>
+        <Literal xml:lang="en">Appointment A001 check-in</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#CheckInA001</IRI>
+        <Literal xml:lang="en">The appointment check-in process that registered the arrival of Alice Morgan for appointment A001 at Oak Medical Office on 1 December 2026.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#DrPriyaShah</IRI>
+        <Literal xml:lang="en">Dr Priya Shah</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#DrPriyaShah</IRI>
+        <Literal xml:lang="en">The person assigned to provide the medical consultations represented by the example appointment information.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#InformationContentEntity</IRI>
+        <Literal xml:lang="en">information content entity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#InformationContentEntity</IRI>
+        <Literal xml:lang="en">A generically dependent continuant that conveys information about an entity or state of affairs.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#MedicalOffice</IRI>
+        <Literal xml:lang="en">medical office</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#MedicalOffice</IRI>
+        <Literal xml:lang="en">A site designated for the provision and administration of outpatient medical care.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#MedicalOffice</IRI>
+        <Literal xml:lang="en">Denotes the bounded interior site, not the building, business or organization.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#OakMedicalOffice</IRI>
+        <Literal xml:lang="en">Oak Medical Office</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#OakMedicalOffice</IRI>
+        <Literal xml:lang="en">The medical office designated as the site of the consultations in the example scheduling snapshot.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PatientRole</IRI>
+        <Literal xml:lang="en">patient role</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#PatientRole</IRI>
+        <Literal xml:lang="en">A role that inheres in a person in virtue of an arrangement to receive or the receipt of medical care.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#Person</IRI>
+        <Literal xml:lang="en">person</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#Person</IRI>
+        <Literal xml:lang="en">An object that is a human organism.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PhysicianRole</IRI>
+        <Literal xml:lang="en">physician role</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#PhysicianRole</IRI>
+        <Literal xml:lang="en">A role that inheres in a person in virtue of professional authorization to practice medicine.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ReceptionistRole</IRI>
+        <Literal xml:lang="en">receptionist role</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#ReceptionistRole</IRI>
+        <Literal xml:lang="en">A role that inheres in a person in virtue of an assigned responsibility to receive people and administer their registration at a medical office.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#RileyChen</IRI>
+        <Literal xml:lang="en">Riley Chen</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#RileyChen</IRI>
+        <Literal xml:lang="en">The person who administers the registration of Alice Morgan at the example medical office.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#RileyReceptionistRole</IRI>
+        <Literal xml:lang="en">Riley Chen receptionist role</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#RileyReceptionistRole</IRI>
+        <Literal xml:lang="en">The receptionist role inhering in Riley Chen in virtue of the responsibility to register arriving patients.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ShahPhysicianRole</IRI>
+        <Literal xml:lang="en">Priya Shah physician role</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#ShahPhysicianRole</IRI>
+        <Literal xml:lang="en">The physician role inhering in Priya Shah in virtue of her professional authorization to practice medicine.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#appointmentIdentifier</IRI>
+        <Literal xml:lang="en">appointment identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#appointmentIdentifier</IRI>
+        <Literal xml:lang="en">A relation from appointment information to the character string assigned to identify its booking within the scheduling system.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#appointmentStatus</IRI>
+        <Literal xml:lang="en">appointment status</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#appointmentStatus</IRI>
+        <Literal xml:lang="en">A relation from appointment information to a character string specifying the validity state of its booking within the modeled scheduling snapshot.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#appointmentStatus</IRI>
+        <Literal xml:lang="en">The example uses scheduled and cancelled. Only scheduled is sufficient for inference of an active appointment. A missing or other status is not automatically a cancellation.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#appointment_reservation</IRI>
+        <Literal>appointment reservation</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#appointment_reservation</IRI>
+        <Literal>A material information bearer which concretizes medical appointment information.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#checkInCompletionTime</IRI>
+        <Literal xml:lang="en">check-in completion time</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#checkInCompletionTime</IRI>
+        <Literal xml:lang="en">A relation from an appointment check-in process to a date and time value specifying when registration of the patient&apos;s arrival was completed.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#checksInFor</IRI>
+        <Literal xml:lang="en">checks in for</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#checksInFor</IRI>
+        <Literal xml:lang="en">A relation from an appointment check-in process to the scheduled appointment information used to identify the consultation for which the arrival is registered.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#generically_depends_on</IRI>
+        <Literal>generically depends on</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasAppointment</IRI>
+        <Literal xml:lang="en">has appointment</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#hasAppointment</IRI>
+        <Literal xml:lang="en">A relation from a person to appointment information that designates the person as the intended recipient of a medical consultation.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasCheckingInPatient</IRI>
+        <Literal xml:lang="en">has checking-in patient</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#hasCheckingInPatient</IRI>
+        <Literal xml:lang="en">A participant relation from an appointment check-in process to the patient whose arrival for the specified consultation is registered.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#hasCheckingInPatient</IRI>
+        <Literal xml:lang="en">The property chain infers the patient from the appointment being checked in for. Use checks in for and is appointment for as the authoritative input links rather than asserting conflicting participants.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasCompletedCheckIn</IRI>
+        <Literal xml:lang="en">has completed check-in</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#hasCompletedCheckIn</IRI>
+        <Literal xml:lang="en">A relation from scheduled appointment information to an appointment check-in process that registers the arrival of its designated recipient.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasReceivingReceptionist</IRI>
+        <Literal xml:lang="en">has receiving receptionist</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#hasReceivingReceptionist</IRI>
+        <Literal xml:lang="en">A participant relation from an appointment check-in process to a receptionist who administers the registration of the arriving patient.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasScheduledOffice</IRI>
+        <Literal xml:lang="en">has scheduled office</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#hasScheduledOffice</IRI>
+        <Literal xml:lang="en">A relation from appointment information to the medical office designated as the site of the specified medical consultation.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasScheduledPhysician</IRI>
+        <Literal xml:lang="en">has scheduled physician</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#hasScheduledPhysician</IRI>
+        <Literal xml:lang="en">A relation from appointment information to the physician designated to provide the medical consultation specified by that information.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#isAppointmentFor</IRI>
+        <Literal xml:lang="en">is appointment for</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#isAppointmentFor</IRI>
+        <Literal xml:lang="en">A relation from appointment information to the person designated to receive the medical consultation specified by that information.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#isPresentAt</IRI>
+        <Literal xml:lang="en">is present at</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#isPresentAt</IRI>
+        <Literal xml:lang="en">A relation from a person to a medical office occupied by that person within the modeled observation snapshot.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#isPresentAt</IRI>
+        <Literal xml:lang="en">Presence is an independently recorded snapshot fact, not evidence that a person has an appointment or has checked in.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#is_carrier_of</IRI>
+        <Literal>is carrier of</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#locaiton</IRI>
+        <Literal>location</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#material_information_bearer</IRI>
+        <Literal>material information bearer</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#personName</IRI>
+        <Literal xml:lang="en">person name</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#personName</IRI>
+        <Literal xml:lang="en">A relation from a person to a character string used as a name for that person.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#possesses</IRI>
+        <Literal>possesses</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#scheduledStart</IRI>
+        <Literal xml:lang="en">scheduled start</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#scheduledStart</IRI>
+        <Literal xml:lang="en">A relation from appointment information to a date and time value specifying the intended beginning of the medical consultation.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#takesPlaceAt</IRI>
+        <Literal xml:lang="en">takes place at</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:definition"/>
+        <IRI>#takesPlaceAt</IRI>
+        <Literal xml:lang="en">A relation from an appointment check-in process to the medical office within which the process occurs.</Literal>
+    </AnnotationAssertion>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

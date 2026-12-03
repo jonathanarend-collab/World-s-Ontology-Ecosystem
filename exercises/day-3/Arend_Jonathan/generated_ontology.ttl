@@ -1,0 +1,479 @@
+@prefix : <https://example.org/ontology/doctor-checkin#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://example.org/ontology/doctor-checkin> a owl:Ontology ;
+    rdfs:label "Doctor appointment check-in ontology"@en ;
+    owl:versionInfo "1.0" ;
+    skos:definition "An ontology of people, clinical appointment information and appointment check-in processes in a medical office."@en ;
+    dct:source <https://github.com/BFO-ontology/BFO-2020> ;
+    dct:source "Seppälä, Ruttenberg and Smith. Guidelines for writing definitions in ontologies. Ciência da Informação 46(1), 73–88, 2017." ;
+    rdfs:comment "Standalone OWL 2 model using a selected BFO 2020 hierarchy and relations with original IRIs and locally paraphrased annotations. This is not the full BFO import. Domain vocabulary is local, not a claim of CCO equivalence. The ABox is a fictional single-office snapshot at 2026-12-01T09:00:00-05:00. Scheduled means confirmed and still valid in that snapshot, including a booking for which administrative check-in is complete. It does not mean the consultation has occurred. Time-dependent facts must be updated for later snapshots. The example.org namespace is a replaceable project namespace."@en .
+
+skos:definition a owl:AnnotationProperty ;
+    rdfs:label "definition"@en ;
+    skos:definition "An annotation that states the intended meaning of the entity denoted by a vocabulary term."@en .
+skos:scopeNote a owl:AnnotationProperty ;
+    rdfs:label "scope note"@en ;
+    skos:definition "An annotation that specifies the intended scope of use of a vocabulary term."@en .
+dct:source a owl:AnnotationProperty ;
+    rdfs:label "source"@en ;
+    skos:definition "An annotation that identifies a resource from which content is derived."@en .
+
+# =====================================================================
+# 1. BFO 2020 alignment module (selected named hierarchy and relations)
+#    Upper-level annotations are local paraphrases, not official wording.
+# =====================================================================
+obo:BFO_0000001 a owl:Class ;
+    rdfs:label "entity"@en ;
+    skos:definition "Something that exists, existed or will exist."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    skos:scopeNote "Primitive upper-level term, provided with an elucidation rather than a genus-differentia definition."@en .
+
+obo:BFO_0000002 a owl:Class ;
+    rdfs:label "continuant"@en ;
+    skos:definition "An entity that persists through time while retaining its identity and has no temporal parts."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    rdfs:subClassOf obo:BFO_0000001 .
+
+obo:BFO_0000003 a owl:Class ;
+    rdfs:label "occurrent"@en ;
+    skos:definition "An entity that unfolds in time or constitutes a temporal or spatiotemporal region or a boundary of an unfolding entity."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    rdfs:subClassOf obo:BFO_0000001 .
+
+obo:BFO_0000004 a owl:Class ;
+    rdfs:label "independent continuant"@en ;
+    skos:definition "A continuant that does not specifically depend on another entity for its existence."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    rdfs:subClassOf obo:BFO_0000002 .
+
+obo:BFO_0000020 a owl:Class ;
+    rdfs:label "specifically dependent continuant"@en ;
+    skos:definition "A continuant whose existence requires a particular independent continuant other than a spatial region."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    rdfs:subClassOf obo:BFO_0000002 .
+
+obo:BFO_0000031 a owl:Class ;
+    rdfs:label "generically dependent continuant"@en ;
+    skos:definition "A continuant whose existence depends on at least one bearer of a reproducible pattern or content rather than on one particular bearer."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    rdfs:subClassOf obo:BFO_0000002 .
+
+obo:BFO_0000040 a owl:Class ;
+    rdfs:label "material entity"@en ;
+    skos:definition "An independent continuant that has some portion of matter as a continuant part at some time."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    rdfs:subClassOf obo:BFO_0000004 .
+
+obo:BFO_0000141 a owl:Class ;
+    rdfs:label "immaterial entity"@en ;
+    skos:definition "An independent continuant that has no material entity as a continuant part."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    rdfs:subClassOf obo:BFO_0000004 .
+
+obo:BFO_0000030 a owl:Class ;
+    rdfs:label "object"@en ;
+    skos:definition "A material entity that exhibits causal unity and is maximal with respect to that unity."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    rdfs:subClassOf obo:BFO_0000040 .
+
+obo:BFO_0000029 a owl:Class ;
+    rdfs:label "site"@en ;
+    skos:definition "An immaterial entity of three dimensions whose boundaries or location are determined relative to material entities."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    rdfs:subClassOf obo:BFO_0000141 .
+
+obo:BFO_0000017 a owl:Class ;
+    rdfs:label "realizable entity"@en ;
+    skos:definition "A specifically dependent continuant that inheres in an independent continuant other than a spatial region and whose type is realized in processes of a corresponding type."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    rdfs:subClassOf obo:BFO_0000020 .
+
+obo:BFO_0000023 a owl:Class ;
+    rdfs:label "role"@en ;
+    skos:definition "A realizable entity whose realization depends on circumstances external to the physical constitution of its bearer and whose loss need not physically change that bearer."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    rdfs:subClassOf obo:BFO_0000017 .
+
+obo:BFO_0000015 a owl:Class ;
+    rdfs:label "process"@en ;
+    skos:definition "An occurrent that has a proper temporal part and has a material entity as a participant at some time."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    rdfs:subClassOf obo:BFO_0000003 .
+
+obo:BFO_0000002 owl:disjointWith obo:BFO_0000003 .
+[] a owl:AllDisjointClasses ; owl:members ( obo:BFO_0000004 obo:BFO_0000020 obo:BFO_0000031 ) .
+obo:BFO_0000040 owl:disjointWith obo:BFO_0000141 .
+
+# Selected relations preserve the BFO IRIs and inverse direction.
+# Broad BFO domain/range axioms not needed by this model are omitted.
+obo:BFO_0000196 a owl:ObjectProperty ;
+    rdfs:label "bearer of"@en ;
+    skos:definition "A relation from an independent continuant other than a spatial region to a specifically dependent continuant that inheres in it."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    owl:inverseOf obo:BFO_0000197 ;
+    rdfs:domain obo:BFO_0000004 ; rdfs:range obo:BFO_0000020 .
+obo:BFO_0000197 a owl:ObjectProperty ;
+    rdfs:label "inheres in"@en ;
+    skos:definition "A relation from a specifically dependent continuant to an independent continuant other than a spatial region on which it specifically depends."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> .
+obo:BFO_0000057 a owl:ObjectProperty ;
+    rdfs:label "has participant"@en ;
+    skos:definition "A relation from a process to a continuant other than a spatial region that takes part in the process at some time."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+    owl:inverseOf obo:BFO_0000056 ; rdfs:domain obo:BFO_0000015 ; rdfs:range obo:BFO_0000002 .
+obo:BFO_0000056 a owl:ObjectProperty ;
+    rdfs:label "participates in"@en ;
+    skos:definition "A relation from a continuant other than a spatial region to a process in which it takes part at some time."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> .
+
+obo:BFO_0000066 a owl:ObjectProperty ;
+    rdfs:label "occurs in"@en ;
+    skos:definition "A relation from a process or process boundary to a material entity or site that spatially contains it throughout its duration."@en ;
+    dct:source <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> .
+
+# =====================================================================
+# 2. Domain classes: people, roles, places, information, processes
+# =====================================================================
+:Person a owl:Class ;
+    rdfs:label "person"@en ;
+    skos:definition "An object that is a human organism."@en ;
+    rdfs:subClassOf obo:BFO_0000030 .
+
+:PatientRole a owl:Class ;
+    rdfs:label "patient role"@en ;
+    skos:definition "A role that inheres in a person in virtue of an arrangement to receive or the receipt of medical care."@en ;
+    rdfs:subClassOf obo:BFO_0000023 ,
+      [ a owl:Restriction ; owl:onProperty obo:BFO_0000197 ; owl:someValuesFrom :Person ] .
+
+:PhysicianRole a owl:Class ;
+    rdfs:label "physician role"@en ;
+    skos:definition "A role that inheres in a person in virtue of professional authorization to practice medicine."@en ;
+    rdfs:subClassOf obo:BFO_0000023 ,
+      [ a owl:Restriction ; owl:onProperty obo:BFO_0000197 ; owl:someValuesFrom :Person ] .
+
+:ReceptionistRole a owl:Class ;
+    rdfs:label "receptionist role"@en ;
+    skos:definition "A role that inheres in a person in virtue of an assigned responsibility to receive people and administer their registration at a medical office."@en ;
+    rdfs:subClassOf obo:BFO_0000023 ,
+      [ a owl:Restriction ; owl:onProperty obo:BFO_0000197 ; owl:someValuesFrom :Person ] .
+
+:Patient a owl:Class ;
+    rdfs:label "patient"@en ;
+    skos:definition "A person that bears a patient role."@en ;
+    rdfs:subClassOf :Person ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Person
+      [ a owl:Restriction ; owl:onProperty obo:BFO_0000196 ; owl:someValuesFrom :PatientRole ] ) ] .
+
+:Physician a owl:Class ;
+    rdfs:label "physician"@en ;
+    skos:definition "A person that bears a physician role."@en ;
+    rdfs:subClassOf :Person ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Person
+      [ a owl:Restriction ; owl:onProperty obo:BFO_0000196 ; owl:someValuesFrom :PhysicianRole ] ) ] .
+
+:Receptionist a owl:Class ;
+    rdfs:label "receptionist"@en ;
+    skos:definition "A person that bears a receptionist role."@en ;
+    rdfs:subClassOf :Person ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Person
+      [ a owl:Restriction ; owl:onProperty obo:BFO_0000196 ; owl:someValuesFrom :ReceptionistRole ] ) ] .
+
+:MedicalOffice a owl:Class ;
+    rdfs:label "medical office"@en ;
+    skos:definition "A site designated for the provision and administration of outpatient medical care."@en ;
+    rdfs:subClassOf obo:BFO_0000029 ;
+    skos:scopeNote "Denotes the bounded interior site, not the building, business or organization."@en .
+
+:InformationContentEntity a owl:Class ;
+    rdfs:label "information content entity"@en ;
+    skos:definition "A generically dependent continuant that conveys information about an entity or state of affairs."@en ;
+    rdfs:subClassOf obo:BFO_0000031 .
+
+:AppointmentInformation a owl:Class ;
+    rdfs:label "appointment information"@en ;
+    skos:definition "An information content entity that specifies an arrangement for a person to receive a medical consultation from a physician at a designated medical office and time."@en ;
+    rdfs:subClassOf :InformationContentEntity ,
+      [ a owl:Restriction ; owl:onProperty :isAppointmentFor ; owl:someValuesFrom :Person ] ,
+      [ a owl:Restriction ; owl:onProperty :hasScheduledPhysician ; owl:someValuesFrom :Physician ] ,
+      [ a owl:Restriction ; owl:onProperty :hasScheduledOffice ; owl:someValuesFrom :MedicalOffice ] ,
+      [ a owl:Restriction ; owl:onProperty :scheduledStart ; owl:someValuesFrom xsd:dateTime ] ,
+      [ a owl:Restriction ; owl:onProperty :appointmentStatus ; owl:someValuesFrom xsd:string ] .
+
+:ScheduledAppointmentInformation a owl:Class ;
+    rdfs:label "scheduled appointment information"@en ;
+    skos:definition "An appointment information entity that specifies a confirmed arrangement for a medical consultation that remains valid within the modeled scheduling snapshot."@en ;
+    rdfs:subClassOf :AppointmentInformation ,
+      [ a owl:Restriction ; owl:onProperty :isAppointmentFor ; owl:allValuesFrom :Patient ] ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :AppointmentInformation
+      [ a owl:Restriction ; owl:onProperty :appointmentStatus ; owl:hasValue "scheduled"^^xsd:string ] ) ] ;
+    skos:scopeNote "The status literal scheduled means confirmed and valid in the snapshot. It is maintained by the appointment system, not calculated by OWL from the date."@en .
+
+:CancelledAppointmentInformation a owl:Class ;
+    rdfs:label "cancelled appointment information"@en ;
+    skos:definition "An appointment information entity that specifies an arrangement for a medical consultation that has been revoked."@en ;
+    rdfs:subClassOf :AppointmentInformation ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :AppointmentInformation
+      [ a owl:Restriction ; owl:onProperty :appointmentStatus ; owl:hasValue "cancelled"^^xsd:string ] ) ] ;
+    owl:disjointWith :ScheduledAppointmentInformation .
+
+:PatientWithAppointment a owl:Class ;
+    rdfs:label "patient with appointment"@en ;
+    skos:definition "A patient for whom at least one scheduled appointment information entity specifies a medical consultation."@en ;
+    rdfs:subClassOf :Patient ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Patient
+      [ a owl:Restriction ; owl:onProperty :hasAppointment ; owl:someValuesFrom :ScheduledAppointmentInformation ] ) ] .
+
+:PersonWithoutScheduledAppointment a owl:Class ;
+    rdfs:label "person without scheduled appointment"@en ;
+    skos:definition "A person for whom no scheduled appointment information entity specifies a medical consultation within the modeled scheduling snapshot."@en ;
+    rdfs:subClassOf :Person ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :Person
+      [ a owl:Class ; owl:complementOf [ a owl:Restriction ; owl:onProperty :hasAppointment ; owl:someValuesFrom :ScheduledAppointmentInformation ] ] ) ] ;
+    owl:disjointWith :PatientWithAppointment ;
+    skos:scopeNote "Not equivalent to nonpatient. A walk-in patient can belong to this class. Absence of an asserted appointment is not sufficient for classification under open-world semantics."@en .
+
+:AppointmentCheckInProcess a owl:Class ;
+    rdfs:label "appointment check-in process"@en ;
+    skos:definition "A process that occurs at a medical office and successfully registers the arrival of the intended patient for a scheduled medical consultation."@en ;
+    rdfs:subClassOf obo:BFO_0000015 ,
+      [ a owl:Restriction ; owl:onProperty :checksInFor ; owl:someValuesFrom :ScheduledAppointmentInformation ] ,
+      [ a owl:Restriction ; owl:onProperty :takesPlaceAt ; owl:someValuesFrom :MedicalOffice ] ,
+      [ a owl:Restriction ; owl:onProperty :hasCheckingInPatient ; owl:someValuesFrom :Patient ] ;
+    skos:scopeNote "Represents completed successful check-ins only, not attempted or rejected registration. A receptionist is optional to allow self-service check-in. The later consultation is a different process."@en .
+
+:CheckedInPatient a owl:Class ;
+    rdfs:label "checked-in patient"@en ;
+    skos:definition "A patient with appointment for whom at least one scheduled appointment information entity is associated with an appointment check-in process."@en ;
+    rdfs:subClassOf :PatientWithAppointment ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( :PatientWithAppointment
+      [ a owl:Restriction ; owl:onProperty :hasAppointment ; owl:someValuesFrom
+        [ a owl:Class ; owl:intersectionOf ( :ScheduledAppointmentInformation
+          [ a owl:Restriction ; owl:onProperty :hasCompletedCheckIn ; owl:someValuesFrom :AppointmentCheckInProcess ] ) ] ] ) ] .
+
+# =====================================================================
+# 3. Object properties
+# =====================================================================
+:isAppointmentFor a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "is appointment for"@en ;
+    skos:definition "A relation from appointment information to the person designated to receive the medical consultation specified by that information."@en ;
+    rdfs:domain :AppointmentInformation ; rdfs:range :Person ;
+    owl:inverseOf :hasAppointment .
+
+:hasAppointment a owl:ObjectProperty ;
+    rdfs:label "has appointment"@en ;
+    skos:definition "A relation from a person to appointment information that designates the person as the intended recipient of a medical consultation."@en ;
+    rdfs:domain :Person ; rdfs:range :AppointmentInformation .
+
+:hasScheduledPhysician a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has scheduled physician"@en ;
+    skos:definition "A relation from appointment information to the physician designated to provide the medical consultation specified by that information."@en ;
+    rdfs:domain :AppointmentInformation ; rdfs:range :Physician .
+
+:hasScheduledOffice a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has scheduled office"@en ;
+    skos:definition "A relation from appointment information to the medical office designated as the site of the specified medical consultation."@en ;
+    rdfs:domain :AppointmentInformation ; rdfs:range :MedicalOffice .
+
+:checksInFor a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "checks in for"@en ;
+    skos:definition "A relation from an appointment check-in process to the scheduled appointment information used to identify the consultation for which the arrival is registered."@en ;
+    rdfs:domain :AppointmentCheckInProcess ; rdfs:range :ScheduledAppointmentInformation ;
+    owl:inverseOf :hasCompletedCheckIn .
+
+:hasCompletedCheckIn a owl:ObjectProperty ;
+    rdfs:label "has completed check-in"@en ;
+    skos:definition "A relation from scheduled appointment information to an appointment check-in process that registers the arrival of its designated recipient."@en ;
+    rdfs:domain :ScheduledAppointmentInformation ; rdfs:range :AppointmentCheckInProcess .
+
+:hasCheckingInPatient a owl:ObjectProperty ;
+    rdfs:label "has checking-in patient"@en ;
+    skos:definition "A participant relation from an appointment check-in process to the patient whose arrival for the specified consultation is registered."@en ;
+    rdfs:subPropertyOf obo:BFO_0000057 ;
+    rdfs:domain :AppointmentCheckInProcess ; rdfs:range :Patient ;
+    owl:propertyChainAxiom ( :checksInFor :isAppointmentFor ) ;
+    skos:scopeNote "The property chain infers the patient from the appointment being checked in for. Use checks in for and is appointment for as the authoritative input links rather than asserting conflicting participants."@en .
+
+:hasReceivingReceptionist a owl:ObjectProperty ;
+    rdfs:label "has receiving receptionist"@en ;
+    skos:definition "A participant relation from an appointment check-in process to a receptionist who administers the registration of the arriving patient."@en ;
+    rdfs:subPropertyOf obo:BFO_0000057 ;
+    rdfs:domain :AppointmentCheckInProcess ; rdfs:range :Receptionist .
+
+:takesPlaceAt a owl:ObjectProperty ;
+    rdfs:label "takes place at"@en ;
+    skos:definition "A relation from an appointment check-in process to the medical office within which the process occurs."@en ;
+    rdfs:subPropertyOf obo:BFO_0000066 ;
+    rdfs:domain :AppointmentCheckInProcess ; rdfs:range :MedicalOffice .
+
+:isPresentAt a owl:ObjectProperty ;
+    rdfs:label "is present at"@en ;
+    skos:definition "A relation from a person to a medical office occupied by that person within the modeled observation snapshot."@en ;
+    rdfs:domain :Person ; rdfs:range :MedicalOffice ;
+    skos:scopeNote "Presence is an independently recorded snapshot fact, not evidence that a person has an appointment or has checked in."@en .
+
+# =====================================================================
+# 4. Data properties (literal values, not BFO entities)
+# =====================================================================
+:personName a owl:DatatypeProperty ;
+    rdfs:label "person name"@en ;
+    skos:definition "A relation from a person to a character string used as a name for that person."@en ;
+    rdfs:domain :Person ; rdfs:range xsd:string .
+
+:appointmentIdentifier a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "appointment identifier"@en ;
+    skos:definition "A relation from appointment information to the character string assigned to identify its booking within the scheduling system."@en ;
+    rdfs:domain :AppointmentInformation ; rdfs:range xsd:string .
+
+:appointmentStatus a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "appointment status"@en ;
+    skos:definition "A relation from appointment information to a character string specifying the validity state of its booking within the modeled scheduling snapshot."@en ;
+    rdfs:domain :AppointmentInformation ; rdfs:range xsd:string ;
+    skos:scopeNote "The example uses scheduled and cancelled. Only scheduled is sufficient for inference of an active appointment. A missing or other status is not automatically a cancellation."@en .
+
+:scheduledStart a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "scheduled start"@en ;
+    skos:definition "A relation from appointment information to a date and time value specifying the intended beginning of the medical consultation."@en ;
+    rdfs:domain :AppointmentInformation ; rdfs:range xsd:dateTime .
+
+:checkInCompletionTime a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "check-in completion time"@en ;
+    skos:definition "A relation from an appointment check-in process to a date and time value specifying when registration of the patient's arrival was completed."@en ;
+    rdfs:domain :AppointmentCheckInProcess ; rdfs:range xsd:dateTime .
+
+# =====================================================================
+# 5. Named individuals (fictional example snapshot)
+#    Only basic person types are asserted; patient, physician, receptionist
+#    and scheduled/checked-in classifications are inferred.
+# =====================================================================
+:AliceMorgan a owl:NamedIndividual , :Person ;
+    rdfs:label "Alice Morgan"@en ;
+    skos:definition "The person designated as the recipient of appointment A001 in the example scheduling snapshot."@en ;
+    :personName "Alice Morgan" ;
+    :isPresentAt :OakMedicalOffice ;
+    obo:BFO_0000196 :AlicePatientRole .
+
+:BenLee a owl:NamedIndividual , :Person ;
+    rdfs:label "Ben Lee"@en ;
+    skos:definition "The person designated as the recipient of appointment A002 in the example scheduling snapshot."@en ;
+    :personName "Ben Lee" ;
+    # All of Ben's appointment links in this snapshot refer to A002.
+    rdf:type [ a owl:Restriction ; owl:onProperty :hasAppointment ; owl:allValuesFrom
+        [ a owl:Class ; owl:oneOf ( :AppointmentA002 ) ] ] .
+
+:CarolDiaz a owl:NamedIndividual , :Person ;
+    rdfs:label "Carol Diaz"@en ;
+    skos:definition "The person visiting the medical office without a valid scheduled appointment in the example scheduling snapshot."@en ;
+    :personName "Carol Diaz" ;
+    :isPresentAt :OakMedicalOffice ;
+    # The example also explicitly records that Carol bears no patient role.
+    rdf:type [ a owl:Class ; owl:complementOf [ a owl:Restriction ; owl:onProperty obo:BFO_0000196 ; owl:someValuesFrom :PatientRole ] ] ;
+    rdf:type [ a owl:Restriction ; owl:onProperty :hasAppointment ; owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass :ScheduledAppointmentInformation ] .
+
+:DanielReed a owl:NamedIndividual , :Person ;
+    rdfs:label "Daniel Reed"@en ;
+    skos:definition "The person seeking medical care without a scheduled appointment in the example scheduling snapshot."@en ;
+    :personName "Daniel Reed" ;
+    :isPresentAt :OakMedicalOffice ;
+    obo:BFO_0000196 :DanielPatientRole ;
+    rdf:type [ a owl:Restriction ; owl:onProperty :hasAppointment ; owl:maxQualifiedCardinality "0"^^xsd:nonNegativeInteger ; owl:onClass :ScheduledAppointmentInformation ] .
+
+:JordanPark a owl:NamedIndividual , :Person ;
+    rdfs:label "Jordan Park"@en ;
+    skos:definition "The person whose appointment status is unspecified in the example scheduling snapshot."@en ;
+    :personName "Jordan Park" ;
+    :isPresentAt :OakMedicalOffice .
+
+:DrPriyaShah a owl:NamedIndividual , :Person ;
+    rdfs:label "Dr Priya Shah"@en ;
+    skos:definition "The person assigned to provide the medical consultations represented by the example appointment information."@en ;
+    :personName "Priya Shah" ;
+    :isPresentAt :OakMedicalOffice ;
+    obo:BFO_0000196 :ShahPhysicianRole .
+
+:RileyChen a owl:NamedIndividual , :Person ;
+    rdfs:label "Riley Chen"@en ;
+    skos:definition "The person who administers the registration of Alice Morgan at the example medical office."@en ;
+    :personName "Riley Chen" ;
+    :isPresentAt :OakMedicalOffice ;
+    obo:BFO_0000196 :RileyReceptionistRole .
+
+:AlicePatientRole a owl:NamedIndividual , :PatientRole ;
+    rdfs:label "Alice Morgan patient role"@en ;
+    skos:definition "The patient role inhering in Alice Morgan in virtue of her arrangement to receive medical care."@en .
+:DanielPatientRole a owl:NamedIndividual , :PatientRole ;
+    rdfs:label "Daniel Reed patient role"@en ;
+    skos:definition "The patient role inhering in Daniel Reed in virtue of his arrangement to receive care as a walk-in patient."@en .
+:ShahPhysicianRole a owl:NamedIndividual , :PhysicianRole ;
+    rdfs:label "Priya Shah physician role"@en ;
+    skos:definition "The physician role inhering in Priya Shah in virtue of her professional authorization to practice medicine."@en .
+:RileyReceptionistRole a owl:NamedIndividual , :ReceptionistRole ;
+    rdfs:label "Riley Chen receptionist role"@en ;
+    skos:definition "The receptionist role inhering in Riley Chen in virtue of the responsibility to register arriving patients."@en .
+
+:OakMedicalOffice a owl:NamedIndividual , :MedicalOffice ;
+    rdfs:label "Oak Medical Office"@en ;
+    skos:definition "The medical office designated as the site of the consultations in the example scheduling snapshot."@en .
+
+:AppointmentA001 a owl:NamedIndividual , :AppointmentInformation ;
+    rdfs:label "Appointment A001"@en ;
+    skos:definition "The appointment information specifying the confirmed consultation of Alice Morgan with Priya Shah at Oak Medical Office at 9 AM on 1 December 2026."@en ;
+    :isAppointmentFor :AliceMorgan ;
+    :hasScheduledPhysician :DrPriyaShah ; :hasScheduledOffice :OakMedicalOffice ;
+    :appointmentIdentifier "A001" ; :appointmentStatus "scheduled" ;
+    :scheduledStart "2026-12-01T09:00:00-05:00"^^xsd:dateTime .
+
+:AppointmentA002 a owl:NamedIndividual , :AppointmentInformation ;
+    rdfs:label "Appointment A002"@en ;
+    skos:definition "The appointment information specifying the confirmed consultation of Ben Lee with Priya Shah at Oak Medical Office at 10 AM on 1 December 2026."@en ;
+    :isAppointmentFor :BenLee ;
+    :hasScheduledPhysician :DrPriyaShah ; :hasScheduledOffice :OakMedicalOffice ;
+    :appointmentIdentifier "A002" ; :appointmentStatus "scheduled" ;
+    :scheduledStart "2026-12-01T10:00:00-05:00"^^xsd:dateTime ;
+    # Explicit closure demonstrates a booking with no completed check-in.
+    rdf:type [ a owl:Restriction ; owl:onProperty :hasCompletedCheckIn ; owl:maxCardinality "0"^^xsd:nonNegativeInteger ] .
+
+:AppointmentA003 a owl:NamedIndividual , :AppointmentInformation ;
+    rdfs:label "Appointment A003"@en ;
+    skos:definition "The appointment information specifying the revoked consultation of Carol Diaz with Priya Shah at Oak Medical Office at 11 AM on 1 December 2026."@en ;
+    :isAppointmentFor :CarolDiaz ;
+    :hasScheduledPhysician :DrPriyaShah ; :hasScheduledOffice :OakMedicalOffice ;
+    :appointmentIdentifier "A003" ; :appointmentStatus "cancelled" ;
+    :scheduledStart "2026-12-01T11:00:00-05:00"^^xsd:dateTime .
+
+:CheckInA001 a owl:NamedIndividual , :AppointmentCheckInProcess ;
+    rdfs:label "Appointment A001 check-in"@en ;
+    skos:definition "The appointment check-in process that registered the arrival of Alice Morgan for appointment A001 at Oak Medical Office on 1 December 2026."@en ;
+    :checksInFor :AppointmentA001 ;
+    :hasReceivingReceptionist :RileyChen ;
+    :takesPlaceAt :OakMedicalOffice ;
+    :checkInCompletionTime "2026-12-01T08:50:00-05:00"^^xsd:dateTime .
+
+# OWL does not assume different names denote different individuals.
+[] a owl:AllDifferent ; owl:distinctMembers (
+    :AliceMorgan :BenLee :CarolDiaz :DanielReed :JordanPark :DrPriyaShah :RileyChen
+    :AlicePatientRole :DanielPatientRole :ShahPhysicianRole :RileyReceptionistRole
+    :OakMedicalOffice :AppointmentA001 :AppointmentA002 :AppointmentA003 :CheckInA001
+) .
+
+# =====================================================================
+# 6. Protégé DL Query examples (Manchester syntax; run HermiT first)
+#    'patient with appointment'          -> Alice Morgan, Ben Lee
+#    'checked-in patient'                -> Alice Morgan
+#    'person without scheduled appointment' -> Carol Diaz, Daniel Reed
+#    patient                             -> Alice Morgan, Ben Lee, Daniel Reed
+#    physician                           -> Dr Priya Shah
+#    receptionist                        -> Riley Chen
+#    'appointment check-in process'      -> Appointment A001 check-in
+#    'person' and ('has appointment' some 'scheduled appointment information')
+#    For appointment status, a missing answer is unknown, not false.
+#    Ben's A002 is explicitly not checked in and his appointment links are
+#    closed to A002 for the snapshot. Both closures are example assertions,
+#    not default assumptions about persons or appointments.
+# =====================================================================
