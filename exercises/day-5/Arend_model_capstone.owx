@@ -386,10 +386,6 @@
         <DataProperty IRI="#pump_requires_bearing_replacement"/>
         <Datatype abbreviatedIRI="xsd:boolean"/>
     </DataPropertyRange>
-    <DataPropertyRange>
-        <DataProperty IRI="#recorded_vibration_measurement"/>
-        <Datatype abbreviatedIRI="xsd:integer"/>
-    </DataPropertyRange>
     <AnnotationAssertion>
         <AnnotationProperty IRI="#definition"/>
         <IRI>#inspection_17</IRI>
