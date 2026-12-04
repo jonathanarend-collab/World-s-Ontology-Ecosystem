@@ -79,6 +79,9 @@
         <ObjectProperty IRI="#generically_depends_on"/>
     </Declaration>
     <Declaration>
+        <ObjectProperty IRI="#is_about"/>
+    </Declaration>
+    <Declaration>
         <ObjectProperty IRI="#is_bearer_of"/>
     </Declaration>
     <Declaration>
@@ -289,6 +292,11 @@
         <NamedIndividual IRI="#physical_report_r17"/>
     </ObjectPropertyAssertion>
     <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#is_about"/>
+        <NamedIndividual IRI="#report_r17_01"/>
+        <NamedIndividual IRI="#pump_01"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
         <ObjectProperty IRI="#is_output_of"/>
         <NamedIndividual IRI="#report_r17_01"/>
         <NamedIndividual IRI="#inspection_17_1"/>
@@ -323,6 +331,10 @@
         <Class IRI="#information_content_entity"/>
     </ObjectPropertyDomain>
     <ObjectPropertyDomain>
+        <ObjectProperty IRI="#is_about"/>
+        <Class abbreviatedIRI="owl:Thing"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
         <ObjectProperty IRI="#is_bearer_of"/>
         <Class IRI="#person"/>
     </ObjectPropertyDomain>
@@ -345,6 +357,10 @@
     <ObjectPropertyRange>
         <ObjectProperty IRI="#generically_depends_on"/>
         <Class IRI="#material_information_bearer"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#is_about"/>
+        <Class abbreviatedIRI="owl:Thing"/>
     </ObjectPropertyRange>
     <ObjectPropertyRange>
         <ObjectProperty IRI="#is_bearer_of"/>
@@ -405,6 +421,11 @@
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
         <IRI>#person_01</IRI>
         <Literal>Alex</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#definition"/>
+        <IRI>#pump</IRI>
+        <Literal>An object which is subject to inspection by a technician to identify components which need replacement.</Literal>
     </AnnotationAssertion>
     <AnnotationAssertion>
         <AnnotationProperty abbreviatedIRI="rdfs:label"/>
