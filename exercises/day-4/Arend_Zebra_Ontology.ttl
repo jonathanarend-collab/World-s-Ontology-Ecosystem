@@ -1,0 +1,527 @@
+@prefix : <http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134/> .
+
+<http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#drinks
+:drinks rdf:type owl:ObjectProperty ;
+        rdfs:domain :person ;
+        rdfs:range :beverage .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#is_color
+:is_color rdf:type owl:ObjectProperty ;
+          rdfs:domain :house ;
+          rdfs:range :color .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#is_drunk_in
+:is_drunk_in rdf:type owl:ObjectProperty ;
+             rdfs:domain :beverage ;
+             rdfs:range :house .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#is_immediately_to_the_right_of
+:is_immediately_to_the_right_of rdf:type owl:ObjectProperty ;
+                                rdfs:domain :house ;
+                                rdfs:range :house .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#is_kept_in
+:is_kept_in rdf:type owl:ObjectProperty ;
+            rdfs:domain :animal ;
+            rdfs:range :house .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#is_next_to
+:is_next_to rdf:type owl:ObjectProperty ;
+            rdfs:domain :house ;
+            rdfs:range :house .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#lives_in
+:lives_in rdf:type owl:ObjectProperty ;
+          rdfs:domain :person ;
+          rdfs:range :house .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#lives_next_to
+:lives_next_to rdf:type owl:ObjectProperty ;
+               rdfs:domain :person ;
+               rdfs:range :person .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#owns
+:owns rdf:type owl:ObjectProperty ;
+      rdfs:subPropertyOf owl:topObjectProperty ;
+      rdfs:domain :person ;
+      rdfs:range :animal .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#smoked_in
+:smoked_in rdf:type owl:ObjectProperty ;
+           rdfs:domain :cigarette_brand ;
+           rdfs:range :house .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#smokes
+:smokes rdf:type owl:ObjectProperty ;
+        rdfs:domain :person ;
+        rdfs:range :cigarette_brand .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#has_position
+:has_position rdf:type owl:DatatypeProperty ,
+                       owl:FunctionalProperty ;
+              rdfs:domain :house ;
+              rdfs:range xsd:integer .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#animal
+:animal rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#beverage
+:beverage rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#cigarette_brand
+:cigarette_brand rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#color
+:color rdf:type owl:Class .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#house
+:house rdf:type owl:Class ;
+       rdfs:subClassOf [ rdf:type owl:Restriction ;
+                         owl:onProperty :has_position ;
+                         owl:allValuesFrom [ rdf:type rdfs:Datatype ;
+                                             owl:oneOf [ rdf:type rdf:List ;
+                                                         rdf:first 1 ;
+                                                         rdf:rest [ rdf:type rdf:List ;
+                                                                    rdf:first 2 ;
+                                                                    rdf:rest [ rdf:type rdf:List ;
+                                                                               rdf:first 3 ;
+                                                                               rdf:rest [ rdf:type rdf:List ;
+                                                                                          rdf:first 4 ;
+                                                                                          rdf:rest [ rdf:type rdf:List ;
+                                                                                                     rdf:first 5 ;
+                                                                                                     rdf:rest rdf:nil
+                                                                                                   ]
+                                                                                        ]
+                                                                             ]
+                                                                  ]
+                                                       ]
+                                           ]
+                       ] ,
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :has_position ;
+                         owl:cardinality "1"^^xsd:nonNegativeInteger
+                       ] .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#person
+:person rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#animal_01
+:animal_01 rdf:type owl:NamedIndividual ,
+                    :animal ;
+           rdfs:label "dog" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#animal_02
+:animal_02 rdf:type owl:NamedIndividual ,
+                    :animal ;
+           rdfs:label "snails" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#animal_03
+:animal_03 rdf:type owl:NamedIndividual ,
+                    :animal ;
+           rdfs:label "fox" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#animal_04
+:animal_04 rdf:type owl:NamedIndividual ;
+           rdfs:label "horse" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#beverage_01
+:beverage_01 rdf:type owl:NamedIndividual ,
+                      :beverage ;
+             rdfs:label "coffee" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#beverage_02
+:beverage_02 rdf:type owl:NamedIndividual ,
+                      :beverage ;
+             rdfs:label "tea" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#beverage_03
+:beverage_03 rdf:type owl:NamedIndividual ,
+                      :beverage ;
+             rdfs:label "milk" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#beverage_04
+:beverage_04 rdf:type owl:NamedIndividual ,
+                      :beverage ;
+             rdfs:label "orange juice" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#brand_01
+:brand_01 rdf:type owl:NamedIndividual ,
+                   :cigarette_brand ;
+          rdfs:label "kools" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#brand_02
+:brand_02 rdf:type owl:NamedIndividual ,
+                   :cigarette_brand ;
+          rdfs:label "old gold" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#brand_03
+:brand_03 rdf:type owl:NamedIndividual ,
+                   :cigarette_brand ;
+          rdfs:label "chesterfields" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#brand_04
+:brand_04 rdf:type owl:NamedIndividual ,
+                   :cigarette_brand ;
+          rdfs:label "lucky strike" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#brand_05
+:brand_05 rdf:type owl:NamedIndividual ;
+          rdfs:label "parliaments" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#color_01
+:color_01 rdf:type owl:NamedIndividual ,
+                   :color ;
+          rdfs:label "red" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#color_02
+:color_02 rdf:type owl:NamedIndividual ,
+                   :color ;
+          rdfs:label "green" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#color_03
+:color_03 rdf:type owl:NamedIndividual ,
+                   :color ;
+          rdfs:label "ivory" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#color_04
+:color_04 rdf:type owl:NamedIndividual ,
+                   :color ;
+          rdfs:label "yellow" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#color_05
+:color_05 rdf:type owl:NamedIndividual ,
+                   :color ;
+          rdfs:label "blue" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#house_01
+:house_01 rdf:type owl:NamedIndividual ,
+                   :house .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#house_02
+:house_02 rdf:type owl:NamedIndividual ,
+                   :house .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#house_03
+:house_03 rdf:type owl:NamedIndividual ,
+                   :house .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#house_04
+:house_04 rdf:type owl:NamedIndividual ,
+                   :house .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#house_05
+:house_05 rdf:type owl:NamedIndividual ,
+                   :house .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#person_01
+:person_01 rdf:type owl:NamedIndividual ;
+           rdfs:label "englishman" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#person_02
+:person_02 rdf:type owl:NamedIndividual ;
+           :owns :animal_01 ;
+           rdfs:label "spaniard" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#person_03
+:person_03 rdf:type owl:NamedIndividual ;
+           :drinks :beverage_02 ;
+           rdfs:label "ukranian" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#person_04
+:person_04 rdf:type owl:NamedIndividual ,
+                    :person ;
+           rdfs:label "norwegian" .
+
+
+###  http://www.semanticweb.org/cappa/ontologies/2026/11/untitled-ontology-134#person_05
+:person_05 rdf:type owl:NamedIndividual ;
+           rdfs:label "japanese" .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ owl:intersectionOf ( :house
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :is_color ;
+                         owl:hasValue :color_02
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+                    owl:onProperty :is_immediately_to_the_right_of ;
+                    owl:someValuesFrom [ owl:intersectionOf ( :house
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :is_color ;
+                                                                owl:hasValue :color_03
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ]
+                  ]
+] .
+
+
+[ owl:intersectionOf ( :person
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :smokes ;
+                         owl:hasValue :brand_02
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+                    owl:onProperty :owns ;
+                    owl:hasValue :animal_02
+                  ]
+] .
+
+
+[ owl:intersectionOf ( :person
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :smokes ;
+                         owl:hasValue :brand_03
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+                    owl:onProperty :lives_next_to ;
+                    owl:someValuesFrom [ owl:intersectionOf ( :person
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :owns ;
+                                                                owl:hasValue :animal_03
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ]
+                  ]
+] .
+
+
+[ owl:intersectionOf ( :person
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty :smokes ;
+                         owl:hasValue :brand_04
+                       ]
+                     ) ;
+  rdf:type owl:Class ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+                    owl:onProperty :drinks ;
+                    owl:hasValue :beverage_04
+                  ]
+] .
+
+
+[ rdf:type owl:Class ;
+  owl:oneOf ( :beverage_01
+            ) ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+                    owl:onProperty :is_drunk_in ;
+                    owl:someValuesFrom [ owl:intersectionOf ( :house
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :is_color ;
+                                                                owl:hasValue :color_02
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ]
+                  ]
+] .
+
+
+[ rdf:type owl:Class ;
+  owl:oneOf ( :beverage_03
+            ) ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+                    owl:onProperty :is_drunk_in ;
+                    owl:someValuesFrom [ owl:intersectionOf ( :house
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :has_position ;
+                                                                owl:hasValue 3
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ]
+                  ]
+] .
+
+
+[ rdf:type owl:Class ;
+  owl:oneOf ( :brand_01
+            ) ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+                    owl:onProperty :smoked_in ;
+                    owl:someValuesFrom [ owl:intersectionOf ( :house
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :is_next_to ;
+                                                                owl:someValuesFrom [ owl:intersectionOf ( :house
+                                                                                                          [ rdf:type owl:Restriction ;
+                                                                                                            owl:onProperty [ owl:inverseOf :is_kept_in
+                                                                                                                           ] ;
+                                                                                                            owl:hasValue :animal_04
+                                                                                                          ]
+                                                                                                        ) ;
+                                                                                     rdf:type owl:Class
+                                                                                   ]
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ]
+                  ]
+] .
+
+
+[ rdf:type owl:Class ;
+  owl:oneOf ( :brand_01
+            ) ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+                    owl:onProperty :smoked_in ;
+                    owl:someValuesFrom [ owl:intersectionOf ( :house
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :is_color ;
+                                                                owl:hasValue :color_04
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ]
+                  ]
+] .
+
+
+[ rdf:type owl:Class ;
+  owl:oneOf ( :person_01
+            ) ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+                    owl:onProperty :lives_in ;
+                    owl:someValuesFrom [ owl:intersectionOf ( :house
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :is_color ;
+                                                                owl:hasValue :color_01
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ]
+                  ]
+] .
+
+
+[ rdf:type owl:Class ;
+  owl:oneOf ( :person_04
+            ) ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+                    owl:onProperty :lives_in ;
+                    owl:someValuesFrom [ owl:intersectionOf ( :house
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :is_next_to ;
+                                                                owl:someValuesFrom [ owl:intersectionOf ( :house
+                                                                                                          [ rdf:type owl:Restriction ;
+                                                                                                            owl:onProperty :is_color ;
+                                                                                                            owl:hasValue :color_05
+                                                                                                          ]
+                                                                                                        ) ;
+                                                                                     rdf:type owl:Class
+                                                                                   ]
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ]
+                  ]
+] .
+
+
+[ rdf:type owl:Class ;
+  owl:oneOf ( :person_04
+            ) ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+                    owl:onProperty :lives_in ;
+                    owl:someValuesFrom [ owl:intersectionOf ( :house
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :has_position ;
+                                                                owl:hasValue 1
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ]
+                  ]
+] .
+
+
+[ rdf:type owl:Class ;
+  owl:oneOf ( :person_05
+            ) ;
+  rdfs:subClassOf [ rdf:type owl:Restriction ;
+                    owl:onProperty :smokes ;
+                    owl:hasValue :brand_05
+                  ]
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
